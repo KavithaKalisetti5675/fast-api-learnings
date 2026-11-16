@@ -11,7 +11,10 @@ class InvalidPincodeError(Exception):
         self.reason = reason
 
 #custom handlers 
-async def handle_pincode_not_found_error(request: Request, exc: PincodeNotFoundError):
+async def handle_pincode_not_found_error(request: Request, exc: Exception):
+    if not isinstance (exc, PincodeNotFoundError):
+        raise exc
+    
     return JSONResponse(
         status_code=404,
         content = {
@@ -21,7 +24,10 @@ async def handle_pincode_not_found_error(request: Request, exc: PincodeNotFoundE
         }
     )
 
-async def handle_invalid_pincode_error(request: Request, exc: InvalidPincodeError):
+async def handle_invalid_pincode_error(request: Request, exc: Exception):
+    if not isinstance (exc, InvalidPincodeError):
+        raise exc
+    
     return JSONResponse(
         status_code=400,
         content = {
