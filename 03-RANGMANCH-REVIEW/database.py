@@ -1,6 +1,6 @@
 from sqlmodel import SQLModel, Session, create_engine
-from models import Review
-DATABASE_URL = "sqllite:///rangmanch.db"
+
+DATABASE_URL = "sqlite:///rangmanch.db"
 engine = create_engine(DATABASE_URL, echo=True)
 
 def create_tables():
@@ -8,7 +8,7 @@ def create_tables():
     SQLModel.metadata.create_all(engine)
 
 
-def create_session():
+def get_session():
     """Dependency the provides a database session per request"""
     # session = Session(engine)
     # session.add(Review)
