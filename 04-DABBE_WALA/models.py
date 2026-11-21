@@ -14,12 +14,12 @@ class OrderStatus(str, Enum):
 
 # Database table for Orders 
 # id (primary key), customer_name(str), delivery_address (str), order_status(OrderStatus), items (str), created_at (datetime), updated_at (datetime)
-class Orders(SQLModel, table=True):
+class Order(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
     customer_name: str
     delivery_address: str
     items: str
-    order_status: OrderStatus = Field(default=OrderStatus.PREPARING)
+    status: OrderStatus = Field(default=OrderStatus.PREPARING)
     created_at: datetime =Field(default_factory=lambda: datetime.now(timezone.utc))
     updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
