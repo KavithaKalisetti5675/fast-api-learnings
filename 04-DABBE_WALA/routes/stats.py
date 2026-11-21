@@ -9,7 +9,6 @@ router = APIRouter(
     tags=["stats"],
     )
 
-
 @router.get("/daily")
 def get_daily_summary(
     summary_date: date|None = Query(default=None, description="Date for summary (YYYY-MM-DD)"),
